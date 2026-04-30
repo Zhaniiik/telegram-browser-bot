@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Browser</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="browser-container">
+        <!-- Навігаційна панель -->
+        <div class="navbar">
+            <div class="nav-buttons">
+                <button id="backBtn" class="nav-btn" title="Назад">←</button>
+                <button id="forwardBtn" class="nav-btn" title="Вперед">→</button>
+                <button id="refreshBtn" class="nav-btn" title="Оновити">↻</button>
+                <button id="homeBtn" class="nav-btn" title="Домашня">🏠</button>
+            </div>
+
+            <!-- Адресна строка -->
+            <div class="address-bar">
+                <input
+                    type="text"
+                    id="urlInput"
+                    placeholder="Введи URL або пошуковий запит..."
+                    autocomplete="off"
+                >
+                <button id="goBtn" class="go-btn">Go</button>
+            </div>
+        </div>
+
+        <!-- Статус завантаження -->
+        <div id="loadingBar" class="loading-bar"></div>
+
+        <!-- Контейнер для iframe -->
+        <div class="content-container">
+            <iframe
+                id="browserFrame"
+                sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+                allowfullscreen
+            ></iframe>
+        </div>
+
+        <!-- Повідомлення про помилки -->
+        <div id="errorMessage" class="error-message"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
